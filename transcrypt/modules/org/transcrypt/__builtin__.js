@@ -270,7 +270,8 @@ export function float (any) {
     else if (any == 'nan') {
         return NaN;
     }
-    else if (isNaN (parseFloat (any))) {    // Call to parseFloat needed to exclude '', ' ' etc.
+    else if (isNaN (parseFloat (any)) ||    // Call to parseFloat needed to exclude '', ' ' etc.
+        (typeof any === 'string' && (isNaN (+any) || /^\s*0[xob]/i.test (any)))) {
         if (any === false) {
             return 0;
         }
