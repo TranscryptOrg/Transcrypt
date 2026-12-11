@@ -45,6 +45,20 @@ def run (autoTester):
     autoTester.check ('abs', abs (-1), abs (1), abs (0), abs (-0.1), abs (0.1))
     autoTester.check ('pow', pow (2, 2), pow(0, 0), pow(1, 0), pow(2, 1), f"{pow(4, 0.5):g}")
 
+    for value in ('123.pdf', '1e+', '0x10', ''):
+        try:
+            float (value)
+        except ValueError:
+            result = 'ValueError'
+        else:
+            result = 'no exception'
+        autoTester.check ('float', value, result)
+
+    autoTester.check ('float', float (' -1.25e+2 ') == -125, float ('.5') == 0.5, float (True) == 1)
+    autoTester.check ('float', float ('inf') > 0, float ('-inf') < 0)
+    nan = float ('nan')
+    autoTester.check ('float', nan != nan)
+
     autoTester.check ('ord', ord ('a'), ord ('e´'[0]))  # This is the 2 codepoint version
     autoTester.check ('chr', chr (97), chr (122), chr (65), chr (90))  # a z A Z
 
